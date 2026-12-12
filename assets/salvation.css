@@ -28,7 +28,7 @@ a { color: inherit; }
 .cart-link { justify-self: end; }
 .site-header__icon .icon { width: 36px; height: auto; }
 .cart-link__count { position: absolute; right: -6px; top: -4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; color: var(--c-ink); background: #fff; font-size: 11px; line-height: 18px; text-align: center; }
-.site-header__logo { display: block; width: var(--logo-width, 210px); }
+.site-header__logo { grid-column: 2; display: block; width: var(--logo-width, 210px); }
 .site-header__logo img { width: 100%; height: auto; }
 
 /* Menu drawer */

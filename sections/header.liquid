@@ -3,10 +3,12 @@
   Sits on top of the page; on the home page it floats over the night-vision video.
 {%- endcomment -%}
 <header class="site-header{% if template.name == 'index' %} site-header--overlay{% endif %}">
+  {%- if section.settings.show_menu -%}
   <button class="site-header__icon menu-toggle" type="button" aria-controls="MenuDrawer" aria-expanded="false">
     {%- render 'icon-hamburger' -%}
     <span class="visually-hidden">{{ 'general.menu' | t }}</span>
   </button>
+  {%- endif -%}
 
   <a class="site-header__logo" href="{{ routes.root_url }}" style="--logo-width: {{ section.settings.logo_width }}px;">
     {%- if section.settings.logo != blank -%}
@@ -17,6 +19,7 @@
     {%- endif -%}
   </a>
 
+  {%- if section.settings.show_cart -%}
   <a class="site-header__icon cart-link" href="{{ routes.cart_url }}">
     {%- render 'icon-bag' -%}
     <span class="visually-hidden">{{ 'general.cart' | t }}</span>
@@ -24,9 +27,11 @@
       <span class="cart-link__count" aria-hidden="true">{{ cart.item_count }}</span>
     {%- endif -%}
   </a>
+  {%- endif -%}
 </header>
 
 {%- comment -%} Slide-out menu. GUESS: mockup only shows the hamburger; items come from the chosen menu (the product mockup's sidebar list). {%- endcomment -%}
+{%- if section.settings.show_menu -%}
 <div class="menu-drawer" id="MenuDrawer" hidden>
   <div class="menu-drawer__backdrop" data-menu-close></div>
   <nav class="menu-drawer__panel" aria-label="{{ 'general.menu' | t }}">
@@ -38,6 +43,7 @@
     </ul>
   </nav>
 </div>
+{%- endif -%}
 
 {% schema %}
 {
@@ -53,6 +59,8 @@
       ]
     },
     { "type": "range", "id": "logo_width", "label": "Logo width", "min": 100, "max": 400, "step": 10, "unit": "px", "default": 210 },
+    { "type": "checkbox", "id": "show_menu", "label": "Show menu button", "default": false },
+    { "type": "checkbox", "id": "show_cart", "label": "Show cart button", "default": false },
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
   ]
 }

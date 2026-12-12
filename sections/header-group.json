@@ -6,6 +6,8 @@
       "type": "header",
       "settings": {
         "menu": "main-menu",
+        "show_menu": false,
+        "show_cart": false,
         "logo_style": "light",
         "logo_width": 210
       }
