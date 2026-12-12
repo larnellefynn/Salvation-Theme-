@@ -17,7 +17,7 @@
     {%- if section.settings.video != blank -%}
       {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'auto', class: 'video-grid__video', image_size: '1920x' }}
     {%- else -%}
-      <video class="video-grid__video" autoplay loop muted playsinline preload="auto" poster="{{ poster }}">
+      <video class="video-grid__video" autoplay loop muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="{{ poster }}">
         <source src="{{ 'night-vision.mp4' | asset_url }}" type="video/mp4">
       </video>
     {%- endif -%}
