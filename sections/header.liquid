@@ -1,0 +1,59 @@
+{%- comment -%}
+  SALVATION header: hamburger (left), logo (centre), bag (right).
+  Sits on top of the page; on the home page it floats over the night-vision video.
+{%- endcomment -%}
+<header class="site-header{% if template.name == 'index' %} site-header--overlay{% endif %}">
+  <button class="site-header__icon menu-toggle" type="button" aria-controls="MenuDrawer" aria-expanded="false">
+    {%- render 'icon-hamburger' -%}
+    <span class="visually-hidden">{{ 'general.menu' | t }}</span>
+  </button>
+
+  <a class="site-header__logo" href="{{ routes.root_url }}" style="--logo-width: {{ section.settings.logo_width }}px;">
+    {%- if section.settings.logo != blank -%}
+      {{ section.settings.logo | image_url: width: 840 | image_tag: alt: shop.name, loading: 'eager', widths: '210, 420, 630, 840', sizes: '(min-width: 750px) var(--logo-width), 50vw' }}
+    {%- else -%}
+      {%- assign logo_file = 'salvation-logo-' | append: section.settings.logo_style | append: '.png' -%}
+      <img src="{{ logo_file | asset_url }}" alt="{{ shop.name | escape }}" width="1400" height="180" loading="eager">
+    {%- endif -%}
+  </a>
+
+  <a class="site-header__icon cart-link" href="{{ routes.cart_url }}">
+    {%- render 'icon-bag' -%}
+    <span class="visually-hidden">{{ 'general.cart' | t }}</span>
+    {%- if cart.item_count > 0 -%}
+      <span class="cart-link__count" aria-hidden="true">{{ cart.item_count }}</span>
+    {%- endif -%}
+  </a>
+</header>
+
+{%- comment -%} Slide-out menu. GUESS: mockup only shows the hamburger; items come from the chosen menu (the product mockup's sidebar list). {%- endcomment -%}
+<div class="menu-drawer" id="MenuDrawer" hidden>
+  <div class="menu-drawer__backdrop" data-menu-close></div>
+  <nav class="menu-drawer__panel" aria-label="{{ 'general.menu' | t }}">
+    <button class="menu-drawer__close" type="button" data-menu-close>{{ 'general.close' | t }}</button>
+    <ul class="menu-drawer__list">
+      {%- for link in section.settings.menu.links -%}
+        <li><a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Custom logo", "info": "Leave empty to use the dithered SALVATION wordmark." },
+    {
+      "type": "select", "id": "logo_style", "label": "Built-in logo colour", "default": "light",
+      "options": [
+        { "value": "light", "label": "Light (for the video background)" },
+        { "value": "dark", "label": "Dark (for white pages)" }
+      ]
+    },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 100, "max": 400, "step": 10, "unit": "px", "default": 210 },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

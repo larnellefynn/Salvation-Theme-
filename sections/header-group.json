@@ -1,0 +1,15 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "logo_style": "light",
+        "logo_width": 210
+      }
+    }
+  },
+  "order": ["header"]
+}

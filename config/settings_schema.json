@@ -1,0 +1,16 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Salvation",
+    "theme_version": "0.1.0",
+    "theme_author": "Salvation",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Use the dithered A monogram (theme-uploads/favicon-a-monogram.png)." }
+    ]
+  }
+]

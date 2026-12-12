@@ -1,0 +1,73 @@
+{%- comment -%}
+  SALVATION home: full-screen looping night-vision video behind a grid of cut-out
+  product images. No titles or prices; each image links to its product.
+  Product images should be transparent PNG cut-outs so the video shows through.
+{%- endcomment -%}
+{%- liquid
+  assign poster = 'night-vision-poster.jpg' | asset_url
+  if section.settings.poster != blank
+    assign poster = section.settings.poster | image_url: width: 1920
+  endif
+-%}
+<section
+  class="video-grid"
+  style="--cols-desktop: {{ section.settings.columns_desktop }}; --cols-mobile: {{ section.settings.columns_mobile }}; --overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
+>
+  <div class="video-grid__bg" aria-hidden="true">
+    {%- if section.settings.video != blank -%}
+      {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'auto', class: 'video-grid__video', image_size: '1920x' }}
+    {%- else -%}
+      <video class="video-grid__video" autoplay loop muted playsinline preload="auto" poster="{{ poster }}">
+        <source src="{{ 'night-vision.mp4' | asset_url }}" type="video/mp4">
+      </video>
+    {%- endif -%}
+    <div class="video-grid__overlay"></div>
+  </div>
+
+  <h1 class="visually-hidden">{{ shop.name }}</h1>
+
+  {%- comment -%} Grid stays hidden until "Show product grid" is on and a collection is chosen. {%- endcomment -%}
+  {%- if section.settings.show_products and section.settings.collection != blank -%}
+  <ul class="video-grid__list" role="list">
+    {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
+      <li class="video-grid__item">
+        <a href="{{ product.url }}" class="video-grid__link">
+          {%- if product.featured_media -%}
+            {{ product.featured_media | image_url: width: 900 | image_tag:
+              loading: 'lazy',
+              widths: '300, 450, 600, 900',
+              sizes: '(min-width: 990px) 22vw, 45vw',
+              alt: product.title,
+              class: 'video-grid__img'
+            }}
+          {%- else -%}
+            {{ 'product-apparel-1' | placeholder_svg_tag: 'video-grid__img placeholder' }}
+          {%- endif -%}
+          <span class="visually-hidden">{{ product.title }}</span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Video + product grid",
+  "tag": "div",
+  "class": "section-video-grid",
+  "settings": [
+    { "type": "header", "content": "Background" },
+    { "type": "video", "id": "video", "label": "Background video", "info": "Optional. Leave empty to use the built-in night-vision loop." },
+    { "type": "image_picker", "id": "poster", "label": "Fallback image", "info": "Shown while the video loads or when motion is reduced." },
+    { "type": "range", "id": "overlay_opacity", "label": "Darken video", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 0 },
+    { "type": "header", "content": "Products" },
+    { "type": "checkbox", "id": "show_products", "label": "Show product grid", "default": false, "info": "Leave off for a blank page with only the video." },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Use transparent cut-out product photos." },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 4, "max": 48, "step": 4, "default": 12 },
+    { "type": "range", "id": "columns_desktop", "label": "Columns on desktop", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "range", "id": "columns_mobile", "label": "Columns on mobile", "min": 1, "max": 3, "step": 1, "default": 2 }
+  ],
+  "presets": [{ "name": "Video + product grid" }]
+}
+{% endschema %}
