@@ -21,12 +21,17 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       video.removeAttribute('autoplay');
       video.pause();
+      video.classList.add('is-playing'); // show the first frame, no motion
     } else {
       video.muted = true;
       video.defaultMuted = true;
       video.setAttribute('muted', '');
       video.setAttribute('playsinline', '');
       video.controls = false;
+      const showWhenPlaying = () => { if (!video.paused) video.classList.add('is-playing'); };
+      video.addEventListener('playing', showWhenPlaying);
+      video.addEventListener('timeupdate', showWhenPlaying);
+      showWhenPlaying();
       const events = ['touchstart', 'pointerdown', 'click', 'scroll', 'keydown'];
       const tryPlay = () => {
         const p = video.play();

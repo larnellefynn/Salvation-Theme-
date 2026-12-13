@@ -13,7 +13,8 @@
   class="video-grid"
   style="--cols-desktop: {{ section.settings.columns_desktop }}; --cols-mobile: {{ section.settings.columns_mobile }}; --overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
 >
-  <div class="video-grid__bg" aria-hidden="true">
+  <div class="video-grid__bg" aria-hidden="true" style="background-image: url('{{ poster }}');">
+    <noscript><style>.video-grid__video { opacity: 1 !important; }</style></noscript>
     {%- if section.settings.video != blank -%}
       {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'auto', class: 'video-grid__video', image_size: '1920x' }}
     {%- else -%}

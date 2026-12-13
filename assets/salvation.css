@@ -43,7 +43,11 @@ a { color: inherit; }
 
 /* Home: video + grid */
 .video-grid { position: relative; min-height: 100vh; min-height: 100svh; }
-.video-grid__bg { position: fixed; inset: 0; z-index: 0; background: var(--c-nv); }
+.video-grid__bg { position: fixed; inset: 0; z-index: 0; background-color: var(--c-nv); background-size: cover; background-position: center; }
+/* The video stays invisible until it is actually playing, so a blocked autoplay
+   (iPhone Low Power Mode) shows only the still poster frame, never a play button. */
+.video-grid__video { opacity: 0; transition: opacity .3s ease; }
+.video-grid__video.is-playing { opacity: 1; }
 .video-grid__video, .video-grid__bg video { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 /* Never show the browser's play button / controls over the background video (iOS Low Power Mode etc.) */
 .video-grid__bg video::-webkit-media-controls,
